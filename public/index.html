@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Browser Phone - Twilio Voice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Main Phone Card -->
+        <div class="phone-card">
+            <div class="header">
+                <h1>📞 Browser Phone</h1>
+                <p>Twilio Voice SDK</p>
+            </div>
+
+            <!-- Status Display -->
+            <div class="status-container">
+                <div id="callStatus" class="status">Loading Twilio SDK...</div>
+                <div id="callTimer" class="call-timer">00:00</div>
+            </div>
+
+            <!-- Phone Number Input -->
+            <input type="tel" id="phoneNumber" class="number-input" placeholder="+1234567890" disabled>
+
+            <!-- Call Controls -->
+            <div class="button-group">
+                <button id="callBtn" class="button button-call" disabled>📞 Call</button>
+                <button id="hangupBtn" class="button button-hangup" disabled>🔴 Hang Up</button>
+                <button id="muteBtn" class="button button-mute" disabled>🎤 Mute</button>
+            </div>
+
+            <!-- DTMF Keypad -->
+            <div class="dtmf-panel">
+                <div class="dtmf-title">📱 DTMF Keypad (during call)</div>
+                <div class="dtmf-grid">
+                    <button id="dtmf-1" class="dtmf-btn" disabled>1</button>
+                    <button id="dtmf-2" class="dtmf-btn" disabled>2</button>
+                    <button id="dtmf-3" class="dtmf-btn" disabled>3</button>
+                    <button id="dtmf-4" class="dtmf-btn" disabled>4</button>
+                    <button id="dtmf-5" class="dtmf-btn" disabled>5</button>
+                    <button id="dtmf-6" class="dtmf-btn" disabled>6</button>
+                    <button id="dtmf-7" class="dtmf-btn" disabled>7</button>
+                    <button id="dtmf-8" class="dtmf-btn" disabled>8</button>
+                    <button id="dtmf-9" class="dtmf-btn" disabled>9</button>
+                    <button id="dtmf-*" class="dtmf-btn" disabled>*</button>
+                    <button id="dtmf-0" class="dtmf-btn" disabled>0</button>
+                    <button id="dtmf-#" class="dtmf-btn" disabled>#</button>
+                </div>
+                <button id="dtmf-custom" class="button" style="width:100%; margin-top:10px; background:#e0e0e0;"
+                    disabled>🔢 Send Custom Digits</button>
+            </div>
+
+            <!-- Identity Info -->
+            <div class="identity-info">
+                <strong>Client ID:</strong> <span id="clientId">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Call History -->
+        <div class="call-history">
+            <h3>📜 Recent Calls</h3>
+            <ul id="callHistory" class="history-list">
+                <li style="color:#999; text-align:center;">No calls yet</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Incoming Call Modal -->
+    <div id="incomingModal" class="modal">
+        <div class="modal-content">
+            <div style="font-size: 48px; margin-bottom: 15px;">📞</div>
+            <h2 style="margin-bottom: 10px;">Incoming Call</h2>
+            <p style="color: #666; margin-bottom: 20px;">From: <strong id="incomingCallerId">Unknown</strong></p>
+            <div class="button-group">
+                <button id="acceptCallBtn" class="button button-call">Accept</button>
+                <button id="rejectCallBtn" class="button button-hangup">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- IMPORTANT: Load Twilio SDK FIRST -->
+    <script src="https://sdk.twilio.com/js/voice/sdk/2.18.1/twilio.js"></script>
+
+    <!-- Then load your app.js with async but ensure it waits for Twilio -->
+    <script src="app.js" defer></script>
+</body>
+
+</html>

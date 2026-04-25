@@ -1,0 +1,388 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.phone-card {
+    background: white;
+    border-radius: 40px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #666;
+    font-size: 12px;
+}
+
+.status-container {
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.status {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.status.ready {
+    color: #4caf50;
+}
+
+.status.connected {
+    color: #2196f3;
+}
+
+.status.calling,
+.status.ringing {
+    color: #ff9800;
+}
+
+.status.error {
+    color: #f44336;
+}
+
+.call-timer {
+    font-size: 14px;
+    color: #666;
+    font-family: monospace;
+}
+
+.number-input {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 30px;
+    margin-bottom: 15px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.number-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.number-input:disabled {
+    background: #f5f5f5;
+    color: #999;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.button {
+    flex: 1;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.button-call {
+    background: #4caf50;
+    color: white;
+}
+
+.button-call:hover:not(:disabled) {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.button-hangup {
+    background: #f44336;
+    color: white;
+}
+
+.button-hangup:hover:not(:disabled) {
+    background: #da190b;
+    transform: translateY(-2px);
+}
+
+.button-mute {
+    background: #ff9800;
+    color: white;
+}
+
+.button-mute.active {
+    background: #f57c00;
+}
+
+.button-mute:hover:not(:disabled) {
+    background: #f57c00;
+    transform: translateY(-2px);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dtmf-panel {
+    background: #f9f9f9;
+    border-radius: 20px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.dtmf-title {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.dtmf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.dtmf-btn {
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.dtmf-btn:hover:not(:disabled) {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.dtmf-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.dtmf-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.identity-info {
+    background: #f0f0f0;
+    border-radius: 15px;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    word-break: break-all;
+}
+
+.call-history {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.call-history h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.history-list {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.history-item strong {
+    color: #333;
+}
+
+.history-item small {
+    color: #999;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    text-align: center;
+    max-width: 300px;
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    display: none;
+    z-index: 1100;
+    white-space: nowrap;
+    animation: fadeInOut 3s ease;
+}
+
+.toast.success {
+    background: #4caf50;
+}
+
+.toast.error {
+    background: #f44336;
+}
+
+.toast.warning {
+    background: #ff9800;
+}
+
+.toast.info {
+    background: #2196f3;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    90% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 550px) {
+    body {
+        padding: 10px;
+    }
+
+    .phone-card {
+        padding: 20px;
+    }
+
+    .button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .dtmf-btn {
+        padding: 12px;
+        font-size: 18px;
+    }
+
+    .toast {
+        white-space: normal;
+        text-align: center;
+        max-width: 90%;
+    }
+}
+
+/* Ringing animation */
+@keyframes ring {
+    0% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+}
+
+.ringing-animation {
+    animation: ring 0.5s infinite;
+}
